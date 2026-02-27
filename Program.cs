@@ -1,4 +1,3 @@
-using System.Text.Json;
 using NetProbe;
 
 // netprobe - async TCP port + service scanner (.NET 8 console).
@@ -32,8 +31,7 @@ foreach (var host in opts.Targets)
 
 if (opts.JsonOut is not null)
 {
-    var json = JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true });
-    await File.WriteAllTextAsync(opts.JsonOut, json);
+    await File.WriteAllTextAsync(opts.JsonOut, Output.ForPath(opts.JsonOut, results));
     Console.Error.WriteLine($"[*] results written to {opts.JsonOut}");
 }
 
@@ -87,7 +85,7 @@ Options:
   -c, --concurrency <n>  simultaneous connections (default 500)
   -t, --timeout <sec>    connect timeout seconds (default 0.8)
       --no-banner        skip banner grabbing
-  -o, --output <file>    write results as JSON
+  -o, --output <file>    write results to a file (.csv for CSV, else JSON)
   -q, --quiet            only summary on stderr
   -h, --help             this help
 
