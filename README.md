@@ -6,7 +6,8 @@ Async TCP port + service scanner. Written in C#.
 
 - async/await TCP connect scanning with a concurrency cap
 - service hints + banner grabbing (HTTP/Redis probes)
-- JSON output; split into Program/Scanner/Ports (.NET 8)
+- JSON **or CSV** output (chosen by the `-o` file extension)
+- split into Program/Scanner/Ports/Output (.NET 8)
 
 ## Build
 
@@ -20,11 +21,20 @@ dotnet build -c Release
 dotnet run -- example.com
 dotnet run -- 10.0.0.0/24 -p top
 dotnet run -- host -p 1-1000 -o out.json
+dotnet run -- host -o out.csv
 ```
 
 ## Requirements
 
 .NET 8 SDK.
+
+## Tests
+
+```
+dotnet test netprobe.Tests/netprobe.Tests.csproj
+```
+
+CI builds the scanner and runs the xUnit tests on every push and pull request.
 
 ## Scope / ethics
 
